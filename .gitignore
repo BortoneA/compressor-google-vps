@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+data/
+temp/
+*.part
+*.compressed.mp4
+credentials.json
+token.json
+cookies.txt

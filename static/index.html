@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drive Video Compressor Pro — VPS 24/7 (-90%)</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --card-2: #12151e;
+      --border: #2a2f3d;
+      --text: #e6e9f0;
+      --muted: #939bb0;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px;
+    }
+    .container { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .header {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .title-group h1 { font-size: 1.22rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .subtitle { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .badge {
+      font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+      background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.32);
+    }
+    .badge.ok { background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(16,185,129,0.32); }
+    .badge.warn { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.32); }
+    .badge.err { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.32); }
+    .badge.purple { background: rgba(139,92,246,0.16); color: #c4b5fd; border-color: rgba(139,92,246,0.35); }
+    .safety-banner {
+      background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.28);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.83rem; color: #a7f3d0;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 16px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h2 { font-size: 0.98rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], input[type="password"], input[type="number"], select {
+      background: #10131a; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 11px; border-radius: 8px; font-size: 0.88rem; outline: none;
+    }
+    input[type="text"], input[type="password"] { flex: 1; min-width: 170px; }
+    input:focus, select:focus { border-color: var(--blue); }
+    button {
+      border: none; border-radius: 8px; padding: 8px 13px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; color: #fff; background: var(--blue); transition: opacity .15s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-green { background: var(--green); }
+    .btn-orange { background: var(--orange); }
+    .btn-red { background: var(--red); }
+    .btn-gray { background: #334155; }
+    .btn-purple { background: var(--purple); }
+    .btn-sm { padding: 5px 10px; font-size: 0.77rem; }
+    .summary-cards {
+      display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 8px;
+    }
+    @media (max-width: 600px) { .summary-cards { grid-template-columns: repeat(2, 1fr); } }
+    .sum-box {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 11px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .sum-box .lbl { font-size: 0.73rem; color: var(--muted); }
+    .sum-box .val { font-size: 1rem; font-weight: 700; }
+    .sum-box .sub { font-size: 0.72rem; color: var(--muted); }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #12151e; border: 1px solid var(--border); color: var(--muted);
+      padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(59,130,246,0.18); color: #93c5fd; border-color: rgba(59,130,246,0.45); }
+    .scroll-box {
+      max-height: 390px; overflow-y: auto; border: 1px solid var(--border);
+      border-radius: 8px; background: #10131a; padding: 6px;
+    }
+    .file-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 6px; font-size: 0.83rem; border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .file-item:hover { background: rgba(255,255,255,0.04); }
+    .file-left { display: flex; align-items: center; gap: 8px; flex: 1; overflow: hidden; }
+    .file-title { display: flex; flex-direction: column; overflow: hidden; }
+    .file-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+    .file-path { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.72rem; color: var(--muted); }
+    .file-meta { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.75rem; color: var(--muted); }
+    .phase-box {
+      border-radius: 10px; padding: 11px 14px; border: 1px solid var(--border);
+      background: #121622; display: flex; flex-direction: column; gap: 6px;
+    }
+    .phase-box.processing { border-color: rgba(59,130,246,0.45); background: rgba(59,130,246,0.08); }
+    .phase-box.deleting_originals { border-color: rgba(139,92,246,0.55); background: rgba(139,92,246,0.12); }
+    .phase-box.completed { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.1); }
+    .phase-box.awaiting_retry { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.1); }
+    .progress-track { width: 100%; height: 9px; background: #252a37; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--blue); transition: width .25s ease; }
+    .progress-fill.done { background: var(--green); }
+    .progress-fill.err { background: var(--red); }
+    .progress-fill.wait { background: var(--purple); }
+    .task-item {
+      background: #131722; border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 11px; margin-bottom: 6px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .task-top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.83rem; font-weight: 600; }
+    .task-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); flex-wrap: wrap; }
+    .monitor-grid { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 10px; }
+    @media (max-width: 860px) { .monitor-grid { grid-template-columns: repeat(2, 1fr); } }
+    .metric-box {
+      background: #10141f; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .metric-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
+    .metric-val { font-size: 0.98rem; font-weight: 700; }
+    .log-box {
+      height: 195px; overflow-y: auto; background: #0a0c11; border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.76rem; color: #cbd5e1; white-space: pre-wrap;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      max-width: 540px; width: 100%; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .small-note { font-size: 0.77rem; color: var(--muted); }
+    .cfg-field { display: flex; flex-direction: column; gap: 3px; }
+    .cfg-field label { font-size: 0.74rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <div class="header">
+      <div class="title-group">
+        <h1>
+          🗜️ Google Drive Video Compressor Pro
+          <span class="badge purple">Alvo -90% (H.265)</span>
+          <span class="badge">VPS 24/7</span>
+        </h1>
+        <div class="subtitle">
+          Lista todos os arquivos da pasta (vídeos, PDFs e outros) · Comprime apenas vídeos na VPS · Reupa na mesma pasta/subpasta · Exclui originais só ao final de tudo
+        </div>
+      </div>
+      <div class="row">
+        <span id="authBadge" class="badge warn">Desconectado</span>
+        <button class="btn-gray btn-sm" onclick="openAuthModal()">🔑 Conta Google</button>
+        <button class="btn-gray btn-sm" onclick="promptPassword()">🔒 Senha Painel</button>
+      </div>
+    </div>
+
+    <div class="safety-banner">
+      <span>🛡️ <b>Protocolo Transacional em 2 Fases:</b></span>
+      <span>1) Cada vídeo é baixado na VPS, comprimido (~90% menor), auditado até o frame final, reupado na mesma pasta/subpasta, verificado por <b>MD5</b> no Drive e apagado do disco da VPS na hora.</span>
+      <span>2) Os vídeos originais no Drive <b>só são excluídos definitivamente quando 100% do lote termina sem erros</b>. PDFs e demais arquivos permanecem intactos.</span>
+    </div>
+
+    <!-- Monitor de Recursos da VPS -->
+    <div class="card">
+      <h2>
+        <span>📊 Saúde e Proteção de Disco/CPU da VPS</span>
+        <div class="row">
+          <button class="btn-gray btn-sm" onclick="applyPreset('eco')">🌱 Eco (1 estação)</button>
+          <button class="btn-gray btn-sm" onclick="applyPreset('balanced')">⚖️ Balanceado (2 estações)</button>
+          <button class="btn-gray btn-sm" onclick="applyPreset('max')">🚀 Turbo (4 estações)</button>
+        </div>
+      </h2>
+      <div class="monitor-grid">
+        <div class="metric-box">
+          <div class="metric-head"><span>CPU VPS</span><span id="cpuCores">-</span></div>
+          <div class="metric-val" id="cpuVal">0%</div>
+          <div class="progress-track"><div id="cpuBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-head"><span>RAM VPS</span><span id="ramDetail">-</span></div>
+          <div class="metric-val" id="ramVal">0%</div>
+          <div class="progress-track"><div id="ramBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-head"><span>Disco VPS</span><span id="diskFree">-</span></div>
+          <div class="metric-val" id="diskVal">0%</div>
+          <div class="progress-track"><div id="diskBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-head"><span>Rede & Estações</span><span id="stationsBadge">-</span></div>
+          <div class="metric-val" id="netVal">↓ 0 · ↑ 0</div>
+          <div class="small-note" id="throttleNote">Operação normal</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:4px;">
+        <div class="cfg-field">
+          <label>Estações simultâneas</label>
+          <input type="number" id="limStations" min="1" max="8" value="2" style="width:95px" />
+        </div>
+        <div class="cfg-field">
+          <label>Teto CPU % (0 = auto nice)</label>
+          <input type="number" id="limCpu" min="0" max="100" value="0" style="width:140px" />
+        </div>
+        <div class="cfg-field">
+          <label>Teto Disco (%)</label>
+          <input type="number" id="limDisk" min="50" max="95" value="90" style="width:95px" />
+        </div>
+        <div class="cfg-field">
+          <label>&nbsp;</label>
+          <button class="btn-gray" onclick="saveLimits()">Salvar Limites VPS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid Principal: Listagem da Pasta vs Lote de Compressão -->
+    <div class="grid">
+      <!-- Coluna Esquerda: Pasta do Drive & Inventário Completo -->
+      <div class="card">
+        <h2>
+          <span>📂 1. Pasta do Google Drive (Inventário Completo)</span>
+          <span id="scanFolderBadge" class="badge" style="display:none"></span>
+        </h2>
+        <div class="row">
+          <input type="text" id="folderInput" placeholder="Cole o link ou ID da pasta do Google Drive..." />
+          <label class="small-note" style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="recursiveChk" checked /> Subpastas
+          </label>
+          <button id="btnScan" onclick="startScan()">🔍 Listar Tudo</button>
+        </div>
+        <div class="small-note" id="scanProgressText">Cole o link de uma pasta para listar vídeos, PDFs e demais arquivos.</div>
+
+        <!-- Resumo por Tipo -->
+        <div class="summary-cards">
+          <div class="sum-box">
+            <span class="lbl">Total na Pasta</span>
+            <span class="val" id="sumTotalCount">0</span>
+            <span class="sub" id="sumTotalBytes">0 B</span>
+          </div>
+          <div class="sum-box">
+            <span class="lbl">Vídeos p/ Comprimir</span>
+            <span class="val" style="color:#60a5fa" id="sumVidCount">0</span>
+            <span class="sub" id="sumVidBytes">0 B</span>
+          </div>
+          <div class="sum-box">
+            <span class="lbl">Estimativa (-90%)</span>
+            <span class="val" style="color:#34d399" id="sumEstAfter">0 B</span>
+            <span class="sub" id="sumEstSaved">Economia ~0 B</span>
+          </div>
+          <div class="sum-box">
+            <span class="lbl">PDFs e Outros (Intactos)</span>
+            <span class="val" style="color:#c4b5fd" id="sumNonVidCount">0</span>
+            <span class="sub" id="sumNonVidDetail">0 PDFs · 0 outros</span>
+          </div>
+        </div>
+
+        <!-- Filtros da Lista -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="setCategory('all', this)">Todos</button>
+          <button class="tab-btn" onclick="setCategory('video_eligible', this)">🎬 Vídeos Elegíveis</button>
+          <button class="tab-btn" onclick="setCategory('video', this)">Todos Vídeos</button>
+          <button class="tab-btn" onclick="setCategory('pdf', this)">📕 PDFs (mantidos)</button>
+          <button class="tab-btn" onclick="setCategory('non_video', this)">📎 Outros (mantidos)</button>
+        </div>
+
+        <div class="row">
+          <input type="text" id="searchFilesInput" placeholder="Filtrar por nome ou subpasta..." oninput="debouncedLoadFiles()" />
+          <button class="btn-gray btn-sm" onclick="toggleSelectVisibleVideos(true)">Marcar vídeos visíveis</button>
+          <button class="btn-gray btn-sm" onclick="toggleSelectVisibleVideos(false)">Desmarcar</button>
+        </div>
+
+        <div class="scroll-box" id="filesListBox">
+          <div class="small-note" style="padding:12px;">Nenhum arquivo listado ainda.</div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Compressão -90% & Exclusão Transacional Final -->
+      <div class="card">
+        <h2>
+          <span>⚙️ 2. Compressão na VPS (-90%) & Substituição Final</span>
+          <span id="phaseBadge" class="badge">Parado</span>
+        </h2>
+
+        <div class="row">
+          <div class="cfg-field">
+            <label>Meta de redução (%)</label>
+            <input type="number" id="targetRedInput" min="50" max="95" step="1" value="90" style="width:110px" />
+          </div>
+          <div class="cfg-field">
+            <label>Redução mínima aceita (%)</label>
+            <input type="number" id="minRedInput" min="30" max="92" step="1" value="80" style="width:130px" />
+          </div>
+          <label class="small-note" style="display:flex;align-items:center;gap:6px;margin-top:16px;cursor:pointer;">
+            <input type="checkbox" id="recompressAlreadyChk" /> Incluir vídeos já marcados como comprimidos
+          </label>
+        </div>
+
+        <div class="row">
+          <button class="btn-green" id="btnStartAll" onclick="startBatch('all_videos')">🚀 Comprimir Todos os Vídeos (-90%)</button>
+          <button class="btn-purple" id="btnStartSel" onclick="startBatch('selected')">✅ Comprimir Vídeos Selecionados</button>
+        </div>
+
+        <div class="row">
+          <button class="btn-orange btn-sm" onclick="batchAction('pause')">⏸ Pausar</button>
+          <button class="btn-sm" onclick="batchAction('resume')">▶ Retomar</button>
+          <button class="btn-purple btn-sm" onclick="batchAction('retry')">🔁 Reprocessar Falhas</button>
+          <button class="btn-red btn-sm" onclick="confirmCancelBatch()">🛑 Cancelar Lote</button>
+          <button class="btn-gray btn-sm" onclick="batchAction('reset')">🧹 Limpar Histórico</button>
+        </div>
+
+        <!-- Status da Transação em 2 Fases -->
+        <div id="phaseBanner" class="phase-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <b id="phaseTitle">Aguardando início do lote</b>
+            <span class="small-note" id="phaseCounts">0/0 vídeos</span>
+          </div>
+          <div class="progress-track" style="height:12px;">
+            <div id="overallBar" class="progress-fill" style="width:0%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);flex-wrap:wrap;gap:6px;">
+            <span id="phaseSubtitle">Nenhum original no Drive será apagado antes de 100% da fila estar auditada.</span>
+            <span id="savingsSummary">Economia real: 0 B (0%)</span>
+          </div>
+        </div>
+
+        <!-- Lista de Tarefas do Lote -->
+        <div class="scroll-box" id="tasksBox" style="max-height:295px;">
+          <div class="small-note" style="padding:12px;">Nenhuma tarefa no lote atual.</div>
+        </div>
+
+        <!-- Logs em Tempo Real -->
+        <div class="small-note">📜 Registro de Auditoria da VPS (MD5, FFprobe e Exclusão Final):</div>
+        <div class="log-box" id="logBox">Aguardando comandos...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal OAuth2 Google Drive -->
+  <div class="modal-bg" id="authModal">
+    <div class="modal">
+      <h2>🔑 Conexão Google Drive (Escopo Completo)</h2>
+      <p class="small-note">
+        Para reupar os vídeos na mesma pasta e <b>excluir definitivamente</b> os originais ao final do lote,
+        este projeto usa o escopo <code>https://www.googleapis.com/auth/drive</code>.
+        Você pode usar o mesmo <code>credentials.json</code> do Baixador e gerar o login abaixo.
+      </p>
+
+      <div class="cfg-field">
+        <label>1. Enviar <code>credentials.json</code> (OAuth Client Desktop)</label>
+        <input type="file" id="credFileInput" accept=".json" onchange="uploadAuthFile('credentials', this)" />
+      </div>
+
+      <div class="row">
+        <button onclick="generateOAuthUrl()">🌐 2. Gerar Link de Login Google</button>
+        <button class="btn-red btn-sm" onclick="logoutGoogle()">Sair da Conta</button>
+      </div>
+
+      <div id="oauthUrlBox" style="display:none;flex-direction:column;gap:8px;">
+        <div class="small-note">
+          Abra o link abaixo, autorize o acesso completo ao Drive e, quando redirecionar para
+          <code>http://localhost/?code=...</code> (mesmo que dê erro de página não encontrada), copie a URL inteira e cole abaixo:
+        </div>
+        <a id="oauthLink" href="#" target="_blank" style="color:#60a5fa;font-size:0.82rem;word-break:break-all;">Abrir autorização Google</a>
+        <div class="row">
+          <input type="text" id="oauthCodeInput" placeholder="Cole aqui a URL http://localhost/?code=... ou o código" />
+          <button class="btn-green" onclick="finishOAuth()">Confirmar Login</button>
+        </div>
+      </div>
+
+      <div class="cfg-field" style="border-top:1px solid var(--border);padding-top:10px;">
+        <label>Opcional: Enviar <code>token.json</code> já gerado com escopo <code>drive</code></label>
+        <input type="file" id="tokenFileInput" accept=".json" onchange="uploadAuthFile('token', this)" />
+      </div>
+
+      <div class="small-note" id="authModalMsg"></div>
+      <div class="row" style="justify-content:flex-end;">
+        <button class="btn-gray" onclick="closeAuthModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let accessKey = localStorage.getItem("compressor_access_key") || "";
+    let currentCategory = "all";
+    let selectedIds = new Set();
+    let lastLoadedItems = [];
+    let lastScanFolderId = "";
+    let lastScanCount = -1;
+    let searchTimer = null;
+
+    function apiHeaders(extra = {}) {
+      const h = { ...extra };
+      if (accessKey) h["X-Access-Key"] = accessKey;
+      return h;
+    }
+
+    async function apiFetch(url, opts = {}) {
+      opts.headers = apiHeaders(opts.headers || {});
+      const res = await fetch(url, opts);
+      if (res.status === 401 && url !== "/api/scan" && !url.startsWith("/api/batch")) {
+        const data = await res.json().catch(() => ({}));
+        if ((data.detail || "").includes("Senha")) {
+          promptPassword("Senha exigida pela VPS:");
+        }
+      }
+      return res;
+    }
+
+    function promptPassword(msg = "Senha de acesso ao painel (deixe vazio se não configurada):") {
+      const val = prompt(msg, accessKey);
+      if (val !== null) {
+        accessKey = val.trim();
+        localStorage.setItem("compressor_access_key", accessKey);
+        pollState();
+      }
+    }
+
+    function fmtBytes(bytes) {
+      let n = Number(bytes || 0);
+      if (n <= 0) return "0 B";
+      const units = ["B", "KB", "MB", "GB", "TB"];
+      let i = 0;
+      while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+      return `${n.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function fmtBps(bps) {
+      const mbps = (Number(bps || 0) * 8) / 1_000_000;
+      if (mbps >= 1) return `${mbps.toFixed(1)} Mbps`;
+      const kbps = (Number(bps || 0) * 8) / 1_000;
+      return `${kbps.toFixed(0)} kbps`;
+    }
+
+    function catBadge(f) {
+      if (f.category === "video") {
+        if (f.already_compressed) return `<span class="badge ok">🎬 Já comprimido</span>`;
+        if (!f.can_download) return `<span class="badge warn">🔒 View-only</span>`;
+        if (!f.can_delete) return `<span class="badge err">🚫 Sem perm. excluir</span>`;
+        return `<span class="badge">🎬 Vídeo (comprimir -90%)</span>`;
+      }
+      if (f.category === "pdf") return `<span class="badge purple">📕 PDF (mantido)</span>`;
+      if (f.category === "image") return `<span class="badge purple">🖼️ Imagem (mantida)</span>`;
+      if (f.category === "document") return `<span class="badge purple">📄 Doc (mantido)</span>`;
+      return `<span class="badge purple">📎 Outro (mantido)</span>`;
+    }
+
+    function openAuthModal() { document.getElementById("authModal").style.display = "flex"; }
+    function closeAuthModal() { document.getElementById("authModal").style.display = "none"; }
+
+    async function uploadAuthFile(kind, input) {
+      if (!input.files || !input.files[0]) return;
+      const fd = new FormData();
+      fd.append("file", input.files[0]);
+      const msgEl = document.getElementById("authModalMsg");
+      msgEl.textContent = "Enviando arquivo...";
+      const res = await apiFetch(`/api/auth/upload/${kind}`, { method: "POST", body: fd });
+      const data = await res.json().catch(() => ({}));
+      msgEl.textContent = res.ok ? `✅ ${data.message}` : `❌ ${data.detail || "Falha no envio"}`;
+      input.value = "";
+      pollState();
+    }
+
+    async function generateOAuthUrl() {
+      const msgEl = document.getElementById("authModalMsg");
+      const res = await apiFetch("/api/auth/oauth-url", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        msgEl.textContent = `❌ ${data.detail || "Envie credentials.json primeiro."}`;
+        return;
+      }
+      document.getElementById("oauthLink").href = data.url;
+      document.getElementById("oauthUrlBox").style.display = "flex";
+      window.open(data.url, "_blank");
+    }
+
+    async function finishOAuth() {
+      const raw = document.getElementById("oauthCodeInput").value.trim();
+      const msgEl = document.getElementById("authModalMsg");
+      if (!raw) return;
+      const res = await apiFetch("/api/auth/oauth-finish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code_or_url: raw }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        msgEl.textContent = `✅ Conectado como ${data.email}!`;
+        document.getElementById("oauthCodeInput").value = "";
+        document.getElementById("oauthUrlBox").style.display = "none";
+        pollState();
+      } else {
+        msgEl.textContent = `❌ ${data.detail || "Erro na autenticação."}`;
+      }
+    }
+
+    async function logoutGoogle() {
+      await apiFetch("/api/auth/logout", { method: "POST" });
+      pollState();
+    }
+
+    async function startScan() {
+      const url = document.getElementById("folderInput").value.trim();
+      if (!url) { alert("Cole o link ou ID da pasta do Google Drive."); return; }
+      const recursive = document.getElementById("recursiveChk").checked;
+      const res = await apiFetch("/api/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ folder_url: url, recursive }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { alert(data.detail || "Erro ao iniciar listagem."); return; }
+      selectedIds.clear();
+      lastScanCount = -1;
+      pollState();
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      loadFiles();
+    }
+
+    function debouncedLoadFiles() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(loadFiles, 250);
+    }
+
+    async function loadFiles() {
+      const q = encodeURIComponent(document.getElementById("searchFilesInput").value.trim());
+      const res = await apiFetch(`/api/files?category=${encodeURIComponent(currentCategory)}&q=${q}&limit=300`);
+      if (!res.ok) return;
+      const data = await res.json();
+      lastLoadedItems = data.items || [];
+      renderFilesList(lastLoadedItems, data.total || 0);
+    }
+
+    function toggleFileSelect(id, checked) {
+      if (checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+    }
+
+    function toggleSelectVisibleVideos(check) {
+      for (const f of lastLoadedItems) {
+        if (f.category === "video" && f.can_download && !f.is_shortcut) {
+          if (check) selectedIds.add(f.id);
+          else selectedIds.delete(f.id);
+        }
+      }
+      renderFilesList(lastLoadedItems, lastLoadedItems.length);
+    }
+
+    function renderFilesList(items, total) {
+      const box = document.getElementById("filesListBox");
+      if (!items.length) {
+        box.innerHTML = `<div class="small-note" style="padding:12px;">Nenhum arquivo neste filtro.</div>`;
+        return;
+      }
+      const rows = items.map(f => {
+        const isSelectableVideo = f.category === "video" && f.can_download && !f.is_shortcut;
+        const checked = selectedIds.has(f.id) ? "checked" : "";
+        const chkHtml = isSelectableVideo
+          ? `<input type="checkbox" ${checked} onchange="toggleFileSelect('${f.id}', this.checked)" />`
+          : `<span style="width:14px;display:inline-block;text-align:center;color:var(--muted)">•</span>`;
+        const pathTxt = f.rel_path ? `📁 ${escapeHtml(f.rel_path)}` : "📁 Raiz da pasta";
+        return `
+          <div class="file-item">
+            <div class="file-left">
+              ${chkHtml}
+              <div class="file-title">
+                <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+                <span class="file-path">${pathTxt}</span>
+              </div>
+            </div>
+            <div class="file-meta">
+              <span>${fmtBytes(f.size)}</span>
+              ${catBadge(f)}
+            </div>
+          </div>
+        `;
+      });
+      if (total > items.length) {
+        rows.push(`<div class="small-note" style="padding:8px;text-align:center;">Exibindo ${items.length} de ${total} itens (use a busca para filtrar).</div>`);
+      }
+      box.innerHTML = rows.join("");
+    }
+
+    async function startBatch(mode, confirmPartial = false) {
+      if (mode === "selected" && selectedIds.size === 0) {
+        alert("Selecione pelo menos um vídeo na lista à esquerda.");
+        return;
+      }
+      const targetPct = Number(document.getElementById("targetRedInput").value || 90);
+      const minPct = Number(document.getElementById("minRedInput").value || 80);
+      const includeAlready = document.getElementById("recompressAlreadyChk").checked;
+
+      if (!confirmPartial) {
+        const msg = mode === "selected"
+          ? `Iniciar compressão (-${targetPct}%) de ${selectedIds.size} vídeo(s) selecionado(s)?\n\n• Reupload na mesma pasta/subpasta\n• Exclusão definitiva dos originais SOMENTE ao final de 100% do lote confirmado.`
+          : `Iniciar compressão (-${targetPct}%) de TODOS os vídeos elegíveis desta pasta?\n\n• PDFs e demais arquivos serão mantidos intactos\n• Exclusão definitiva dos vídeos originais SOMENTE ao final de 100% do lote confirmado.`;
+        if (!confirm(msg)) return;
+      }
+
+      const res = await apiFetch("/api/batch/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode,
+          file_ids: Array.from(selectedIds),
+          target_reduction_pct: targetPct,
+          min_acceptable_reduction_pct: minPct,
+          include_already_compressed: includeAlready,
+          confirm_partial: confirmPartial,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 409 && (data.detail || "").includes("subpastas sem acesso")) {
+        if (confirm(`${data.detail}\n\nDeseja prosseguir mesmo assim?`)) {
+          return startBatch(mode, true);
+        }
+        return;
+      }
+      if (!res.ok) {
+        alert(data.detail || "Não foi possível iniciar o lote.");
+        return;
+      }
+      pollState();
+    }
+
+    async function batchAction(action) {
+      const res = await apiFetch(`/api/batch/${action}`, { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) alert(data.detail || "Operação não permitida agora.");
+      pollState();
+    }
+
+    function confirmCancelBatch() {
+      if (confirm("Cancelar o lote atual? Nenhum vídeo original pendente será excluído do Google Drive.")) {
+        batchAction("cancel");
+      }
+    }
+
+    async function saveLimits() {
+      const payload = {
+        max_concurrent_stations: Number(document.getElementById("limStations").value || 2),
+        max_cpu_percent: Number(document.getElementById("limCpu").value || 85),
+        max_disk_usage_percent: Number(document.getElementById("limDisk").value || 90),
+      };
+      await apiFetch("/api/limits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      pollState();
+    }
+
+    async function applyPreset(preset) {
+      await apiFetch("/api/limits/preset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ preset }),
+      });
+      pollState();
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function renderBatch(batch) {
+      const phase = batch.phase || "idle";
+      const c = batch.counts || {};
+      const sav = batch.savings || {};
+      const phaseBadge = document.getElementById("phaseBadge");
+      const banner = document.getElementById("phaseBanner");
+      const title = document.getElementById("phaseTitle");
+      const sub = document.getElementById("phaseSubtitle");
+      const bar = document.getElementById("overallBar");
+
+      banner.className = "phase-box " + phase;
+      bar.style.width = `${batch.overall_progress || 0}%`;
+      bar.className = "progress-fill" + (phase === "completed" ? " done" : phase === "awaiting_retry" ? " err" : phase === "deleting_originals" ? " wait" : "");
+
+      document.getElementById("phaseCounts").textContent =
+        `Confirmados: ${c.verified_waiting_delete + c.completed || 0}/${c.total || 0} · Excluídos no final: ${c.completed || 0}/${c.total || 0}`;
+      document.getElementById("savingsSummary").textContent =
+        `Economia confirmada: ${fmtBytes(sav.saved_bytes)} (-${sav.saved_pct || 0}%)`;
+
+      const map = {
+        idle: ["Parado", "", "Aguardando início do lote", "Nenhum original é apagado antes de 100% da fila estar auditada."],
+        processing: ["Fase 1: Comprimindo", "ok", "Fase 1 em execução: Comprimindo (-90%) e reupando na mesma pasta", "Originais no Google Drive estão 100% preservados até o término de todos os vídeos."],
+        paused: ["Pausado", "warn", "Lote pausado", "Clique em Retomar para continuar de onde parou."],
+        awaiting_retry: ["Trava de Segurança", "err", "🛡️ Trava Ativa: Há falhas pendentes — NENHUM original foi apagado!", "Clique em 'Reprocessar Falhas' para concluir os vídeos restantes e liberar a exclusão final."],
+        deleting_originals: ["Fase 2: Excluindo Originais", "purple", "🔥 Fase 2 Final: 100% dos vídeos confirmados por MD5 — Excluindo originais definitivamente...", "Checando cópia comprimida no Drive antes de cada DELETE definitivo."],
+        completed: ["Concluído 100%", "ok", "🎉 Lote 100% Concluído! Todos os vídeos comprimidos e originais excluídos!", `${batch.non_video_kept_count || 0} PDF(s) e outros arquivos foram mantidos intactos na pasta.`],
+        cancelled: ["Cancelado", "warn", "Lote cancelado pelo usuário", "Originais preservados no Google Drive."],
+      };
+      const info = map[phase] || map.idle;
+      phaseBadge.textContent = info[0];
+      phaseBadge.className = "badge " + info[1];
+      title.textContent = info[2];
+      sub.textContent = info[3];
+
+      const tasks = batch.tasks || [];
+      const tBox = document.getElementById("tasksBox");
+      if (!tasks.length) {
+        tBox.innerHTML = `<div class="small-note" style="padding:12px;">Nenhuma tarefa no lote atual.</div>`;
+      } else {
+        tBox.innerHTML = tasks.map(t => {
+          const fillCls = t.status === "completed" ? "done" : t.status === "error" ? "err" : t.status === "verified_uploaded" ? "wait" : "";
+          const sizeInfo = t.new_size > 0
+            ? `${fmtBytes(t.orig_size)} → ${fmtBytes(t.new_size)} (-${t.reduction_pct.toFixed(1)}%)`
+            : `${fmtBytes(t.orig_size)}`;
+          const md5Badge = t.verified_complete ? `<span class="badge ok">MD5 OK</span>` : "";
+          return `
+            <div class="task-item">
+              <div class="task-top">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(t.file_name)}">
+                  ${escapeHtml(t.file_name)}
+                </span>
+                <span>${md5Badge} ${t.progress.toFixed(0)}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill ${fillCls}" style="width:${t.progress}%"></div></div>
+              <div class="task-sub">
+                <span>${escapeHtml(t.stage_label)}</span>
+                <span>${sizeInfo}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const logBox = document.getElementById("logBox");
+      const logsText = (batch.logs || []).join("\n") || "Sem registros ainda.";
+      const stickBottom = (logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight) < 40;
+      logBox.textContent = logsText;
+      if (stickBottom) logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    async function pollState() {
+      try {
+        const res = await apiFetch("/api/state");
+        if (!res.ok) return;
+        const st = await res.json();
+
+        // Auth
+        const ab = document.getElementById("authBadge");
+        if (st.auth.authenticated) {
+          ab.textContent = `Conectado: ${st.auth.email}`;
+          ab.className = "badge ok";
+        } else {
+          ab.textContent = st.auth.auth_error ? "Requer novo login (escopo Drive)" : "Desconectado";
+          ab.className = "badge warn";
+          if (st.auth.auth_error) {
+            document.getElementById("authModalMsg").textContent = `⚠️ ${st.auth.auth_error}`;
+          }
+        }
+
+        // Monitor VPS
+        const sys = st.monitor.system || {};
+        const dsk = st.monitor.disk || {};
+        const appM = st.monitor.app || {};
+        const lim = st.monitor.limits || {};
+        document.getElementById("cpuVal").textContent = `${sys.cpu_percent || 0}%`;
+        document.getElementById("cpuCores").textContent = `${sys.cpu_cores || 1} vCPU`;
+        document.getElementById("cpuBar").style.width = `${Math.min(100, sys.cpu_percent || 0)}%`;
+
+        document.getElementById("ramVal").textContent = `${sys.ram_percent || 0}%`;
+        document.getElementById("ramDetail").textContent = `${fmtBytes(sys.ram_used_bytes)} / ${fmtBytes(sys.ram_total_bytes)}`;
+        document.getElementById("ramBar").style.width = `${Math.min(100, sys.ram_percent || 0)}%`;
+
+        document.getElementById("diskVal").textContent = `${dsk.percent || 0}% (teto ${dsk.limit_percent || 90}%)`;
+        document.getElementById("diskFree").textContent = `${fmtBytes(dsk.free_bytes)} livres`;
+        document.getElementById("diskBar").style.width = `${Math.min(100, dsk.percent || 0)}%`;
+        document.getElementById("diskBar").className = "progress-fill" + (dsk.blocked ? " err" : "");
+
+        document.getElementById("netVal").textContent = `↓ ${fmtBps(appM.download_bps)} · ↑ ${fmtBps(appM.upload_bps)}`;
+        document.getElementById("stationsBadge").textContent = `${lim.max_concurrent_stations || 2} estação(ões)`;
+        document.getElementById("throttleNote").textContent =
+          st.monitor.auto_paused_reason || st.monitor.throttle_reason || "Disco limpo automaticamente a cada vídeo";
+
+        if (document.activeElement.tagName !== "INPUT") {
+          document.getElementById("limStations").value = lim.max_concurrent_stations || 2;
+          document.getElementById("limCpu").value = lim.max_cpu_percent ?? 85;
+          document.getElementById("limDisk").value = lim.max_disk_usage_percent ?? 90;
+        }
+
+        // Scan
+        const sc = st.scan;
+        document.getElementById("scanProgressText").textContent = sc.error ? `❌ ${sc.error}` : (sc.progress || "Pronto.");
+        const fBadge = document.getElementById("scanFolderBadge");
+        if (sc.folder_name) {
+          fBadge.style.display = "inline-block";
+          fBadge.textContent = sc.folder_name;
+        }
+        const sum = sc.summary || { counts: {}, bytes: {} };
+        const cc = sum.counts || {};
+        const bb = sum.bytes || {};
+        document.getElementById("sumTotalCount").textContent = cc.total || 0;
+        document.getElementById("sumTotalBytes").textContent = fmtBytes(bb.total_folder_bytes);
+        document.getElementById("sumVidCount").textContent = cc.video_eligible || 0;
+        document.getElementById("sumVidBytes").textContent = fmtBytes(bb.eligible_video_bytes);
+        document.getElementById("sumEstAfter").textContent = fmtBytes(bb.estimated_video_after_bytes);
+        document.getElementById("sumEstSaved").textContent = `Economia ~${fmtBytes(bb.estimated_saved_bytes)}`;
+        document.getElementById("sumNonVidCount").textContent = cc.non_video_total || 0;
+        document.getElementById("sumNonVidDetail").textContent =
+          `${cc.pdf || 0} PDFs · ${(cc.image || 0) + (cc.document || 0) + (cc.other || 0)} outros`;
+
+        if (!sc.scanning && (sc.folder_id !== lastScanFolderId || (cc.total || 0) !== lastScanCount)) {
+          lastScanFolderId = sc.folder_id;
+          lastScanCount = cc.total || 0;
+          loadFiles();
+        }
+
+        // Batch
+        renderBatch(st.batch || {});
+      } catch (e) {
+        // Silencia falhas transitórias de rede
+      }
+    }
+
+    pollState();
+    setInterval(pollState, 2000);
+  </script>
+</body>
+</html>

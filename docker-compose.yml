@@ -1,0 +1,16 @@
+services:
+  drive-compressor:
+    build: .
+    container_name: drive-compressor-vps
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8001}:8001"
+    environment:
+      - PORT=8001
+      - MAX_CONCURRENT_WORKERS=${MAX_CONCURRENT_WORKERS:-2}
+      - TARGET_REDUCTION_PCT=${TARGET_REDUCTION_PCT:-90.0}
+      - MIN_ACCEPTABLE_REDUCTION_PCT=${MIN_ACCEPTABLE_REDUCTION_PCT:-80.0}
+      - WEB_PASSWORD=${WEB_PASSWORD:-}
+      - DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data
